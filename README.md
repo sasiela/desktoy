@@ -2,6 +2,10 @@
 
 Publiczne wydania firmware i animacje Lottie dla Frank Desk z ESP32-S3 i okrągłym wyświetlaczem GC9A01 240 × 240.
 
+## Czas wyświetlania zegara w wersji 1.1.1
+
+W zakładce **Wygląd** w sekcji **Zegar** wybierz, jak często ma się pojawiać godzina. Suwakiem **Czas wyświetlania zegara** ustaw od 1 do 59 sekund i kliknij **Zapisz**. Domyślna wartość to 5 sekund. Ustawienie dotyczy wszystkich tarcz, również pierwszego pokazu po synchronizacji czasu. W trybach **Nigdy** i **Zawsze** suwak jest ukryty. Ręczny podgląd w zakładce **Tarcze** trwa nadal 7 sekund.
+
 ## Flip Clock w wersji 1.1.0
 
 1. Otwórz **Tarcze**, wybierz **Flip Clock** i kliknij **Zapisz tarczę i reakcje**.
