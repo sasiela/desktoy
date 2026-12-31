@@ -2,13 +2,65 @@
 
 Publiczne wydania firmware i animacje Lottie dla Frank Desk z ESP32-S3 i okrągłym wyświetlaczem GC9A01 240 × 240.
 
+![Tarcze, pogoda, Pomodoro i gry](docs/preview.png)
+
+*Podgląd z kodu firmware na przykładowych danych.*
+
 ## Aktualizacja przez Wi-Fi
 
 1. W tej samej sieci Wi-Fi otwórz panel urządzenia pod adresem `http://desk-XXXX.local`. Zastąp XXXX czterema ostatnimi znakami adresu MAC bez dwukropka.
 2. Wybierz **Pokaż PIN na Franku** i wpisz cztery cyfry z wyświetlacza.
-3. Od wersji 0.8.0 wybierz **Aktualizacja firmware → Sprawdź aktualizacje**. Jeśli jest dostępna nowsza wersja, wybierz **Zainstaluj**. Pozostaw otwartą stronę i włączone zasilanie.
+3. W wersji 1.0.0 otwórz zakładkę **OTA**, a w wersjach 0.8.x sekcję **Aktualizacja firmware**. Wybierz **Sprawdź aktualizacje**. Jeśli jest dostępna nowsza wersja, wybierz **Zainstaluj**. Pozostaw otwartą stronę i włączone zasilanie.
 4. Porównaj oba wiersze skrótu na ekranie i w panelu. Jeśli są identyczne, w ciągu minuty przytrzymaj ekran pionowo, obróć go jak kierownicę o ćwierć obrotu i po pojawieniu się zielonego paska wróć do pionu. Jeśli skróty są różne, zaczekaj na anulowanie.
 5. Po restarcie odśwież panel i sprawdź wersję.
+
+## Frank Desk 1.0.0
+
+Z wersji 0.8.2 można przejść bezpośrednio do 1.0.0. Po restarcie odśwież panel i zaloguj się ponownie. Wydanie zachowuje dotychczasowe ustawienia ekranu, Wi-Fi i sloty animacji. Nie wymaga zmiany partycji.
+
+| Etap | Funkcje |
+| --- | --- |
+| 0.9.0 | Cztery tarcze, data, animacje pogody, Pomodoro |
+| 0.10.0 | Kołysanie, reakcje na przechył, odwrócenie i sen |
+| 0.11.0 | DeskToy Store, podgląd, import i instalacja Lottie |
+| 0.12.0 | MQTT i Home Assistant Discovery |
+| 0.13.0 | Labirynt, poziomica, łapanie gwiazd, woda i 30 kulek |
+| 1.0.0 | Panel z zakładkami, motywy, wyszukiwanie miasta i bufor animacji w PSRAM |
+
+### Pierwsze ustawienia
+
+- **Wygląd** zawiera gotowe motywy koloru, jasności i dynamiki. Przetestuj zmiany przez 15 s i wybierz **Zapisz**. Odstęp wyświetlania zegara i godziny trybu nocnego ustawia się w tej samej zakładce.
+- **Tarcze** pozwalają wybrać styl zegara, osobowość i pogodę. Zapisz te ustawienia osobno. Po synchronizacji czasu wybierz **Pokaż na 7 s**. Pomodoro działa również poza siecią po uruchomieniu, do restartu lub ręcznego zakończenia.
+- Pogoda jest domyślnie wyłączona. Wyszukanie miasta przekazuje nazwę do [Open-Meteo](https://open-meteo.com/). Po włączeniu pogody Frank pobiera dane dla wybranych współrzędnych przez HTTPS co 15 minut. Po błędzie ponawia próbę po 5 minutach. Odczyty starsze niż godzinę znikają. Tarcza cyfrowa pokazuje ikonę i temperaturę, analogowa temperaturę, a klasyczna i bursztynowa pozostają bez pogody. Źródło danych pogodowych i geokodowania [Open-Meteo](https://open-meteo.com/) oraz [GeoNames](https://www.geonames.org/).
+- **Osobowość** działa w trybie automatycznym. Kołysanie wykrywa akcelerometr. Przytrzymaj Franka pionowo po uruchomieniu, aby ustalić kierunek. Nocą zasypia po 15 sekundach bez ruchu, w dzień po 75 sekundach. Delikatny ruch go budzi.
+- **Store** pobiera animację z biblioteki lub otwiera JSON lokalnie. Podgląd nie zmienia urządzenia. Wybierz miejsce zapisu i potwierdź zastąpienie. Przywracanie oryginału polega na ponownej instalacji animacji z biblioteki. Importer obsługuje podzbiór Lottie z warstwami kształtów 2D, jednolitym obrysem, okręgami i transformacjami. Limit wynosi 2 MB JSON, 200 klatek, 25 kl./s i 32 KiB po konwersji. Animacje pozostają w pamięci po aktualizacji firmware.
+- **Gry** uruchamia się przyciskiem, trzymając ekran do góry. Przechylenie steruje ruchem. Gry kończą minutnik i wracają do oczu po 3 minutach. W razie potrzeby odwróć kierunek w zakładce Tarcze. Poziomica jest orientacyjna, a woda to symulacja powierzchni cieczy.
+
+### Home Assistant i MQTT
+
+Połączenie jest opcjonalne. Podaj adres własnego brokera, port i osobne dane dostępu. Przy każdej zmianie wpisz login i hasło ponownie. Pusty host wyłącza połączenie i usuwa zapisane dane brokera. Panel działa po HTTP w sieci lokalnej. Hasło jest przechowywane w pamięci NVS urządzenia. Dla TLS użyj nazwy DNS i certyfikatu z publicznym, zaufanym łańcuchem. Bez TLS komunikacja MQTT jest jawna. Nie wystawiaj panelu ani portu OTA do internetu.
+
+Po włączeniu integracji MQTT w Home Assistant urządzenie ogłasza przez Discovery wybór miny i siłę sygnału Wi-Fi. W poniższych tematach zastąp `desk-XXXX` nazwą z panelu. Wysyłaj wiadomości bez flagi retain.
+
+| Temat | Treść |
+| --- | --- |
+| `desktoy/desk-XXXX/in/face` | Auto, Idle, Happy, Sleepy, Love, Dizzy, Angry, Laugh, Curious lub Surprise |
+| `desktoy/desk-XXXX/in/notify` | Krótki tekst, np. HELLO |
+| `desktoy/desk-XXXX/in/inside` i `outside` | Temperatura, np. 23 C |
+| `desktoy/desk-XXXX/in/frigate` i `gate` | Wykrycie osoby lub stan bramy |
+| `desktoy/desk-XXXX/in/proxmox` i `adsb` | Status serwera lub liczba samolotów |
+
+Przykład akcji do dodania w automatyzacji Home Assistant po wybraniu wyzwalacza.
+
+```yaml
+action: mqtt.publish
+data:
+  topic: desktoy/desk-XXXX/in/gate
+  payload: OTWARTA
+  retain: false
+```
+
+Powiadomienia trwają 6,5 s. Stosuj do 32 znaków ASCII bez polskich liter. Wybór miny przez MQTT działa do restartu, ponownej konfiguracji brokera lub zapisu wyglądu w panelu. Dane z kamer, czujników i serwerów wymagają własnych automatyzacji wysyłających komunikaty.
 
 ## Pliki
 
