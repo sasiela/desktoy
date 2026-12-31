@@ -1,7 +1,7 @@
 {
   "device": "frank-desk-esp32s3",
-  "version": "1.1.1",
-  "size": 1184576,
-  "image_sha256": "5f8f35eb68f287bf01f18ddd30d1caa3df992b2247a2e97e5d7d778056ec86f2",
-  "blob": "6615fcbced4e9381712c41ffe82856ba5e401b6d"
+  "version": "2.0.0",
+  "size": 1197440,
+  "image_sha256": "40c11f06c2caca5f341b733868cc48ba5ed2cd50cbe8f30f2ea1050f18276b6a",
+  "blob": "6239fbaaf68aaec3b8ad0673347617aa53b97d3e"
 }
