@@ -2,6 +2,28 @@
 
 Publiczne wydania firmware i animacje Lottie dla Frank Desk z ESP32-S3 i okrągłym wyświetlaczem GC9A01 240 × 240.
 
+## DeskToy Studio 2.0.0
+
+| Wersja | Zmiana |
+| --- | --- |
+| 1.1.2 | Układ 16 MB i kontrola pojemności docelowego slotu OTA |
+| 1.2.0 | Flip Retro, Nixie, Matrix, Orbit, zegar binarny i rotacja tarcz |
+| 1.3.0 | Ziewanie, kichanie, czkawka, zawroty głowy i spokojniejsza noc |
+| 1.4.0 | Historia ostatnich odczytów MQTT, kanał n8n i automatyzacje domowe |
+| 1.5.0 | Klepsydra, lampa lawa, akwarium, śnieżna kula i płynny metal |
+| 2.0.0 | Edytor min i grafiki zegara, eksport JSON, podgląd ekranu i wyszukiwanie urządzeń |
+
+Obraz 2.0.0 mieści się również w starym slocie. Można go zainstalować przez panel WWW i po restarcie odświeżyć stronę. **Samo OTA nie zmienia tablicy partycji.** Zakładka OTA pokazuje wykryty rozmiar slotu. Po migracji przez USB dostępne są dwa sloty po 6 MiB, a pierwsze 4 MiB zawierają m.in. zachowane aplikacje, ustawienia i animacje. Plik aplikacji nie jest pełnym obrazem pamięci.
+
+- **Tarcze** pozwalają wybrać pojedynczą tarczę lub zaznaczyć zestaw w sekcji Automatyczna rotacja. Tarcza zmienia się przy kolejnym pokazie i co 15 sekund ciągłego wyświetlania. Odznacz wszystkie pozycje, aby wrócić do pojedynczej tarczy. Kliknij **Zapisz tarczę i reakcje**. Podgląd pobiera jedną klatkę. Zegar binarny pokazuje od góry godziny, minuty i sekundy. Wagi kolumn od lewej wynoszą 32, 16, 8, 4, 2 i 1.
+- **Studio** pozwala narysować minę lub animowany znak nad godziną i datą. Wybierz kolor, grubość, ruch i rodzaj projektu. Pobierz JSON lub wybierz **Podgląd w Store**. Sprawdź miejsce zapisu i potwierdź instalację. Dla projektu zegara wybierz następnie tarczę **Studio**. Przywrócenie miny jest możliwe przez Store. Rysunki mają limit 768 B na klatkę. Podgląd na żywo pobiera kolejne klatki w odstępach co najmniej 750 ms. Przełączenie zakładki zatrzymuje podgląd. Bonjour otwiera znalezione urządzenia w osobnych panelach z oddzielnym logowaniem.
+- **Gry** obejmują dziesięć trybów. Do odwrócenia klepsydry obróć urządzenie w pionie o pół obrotu. Potrząśnięcie wzbudza śnieg. Pozostałe efekty reagują na przechył.
+- **MQTT** pokazuje ostatnią wiadomość i jej wiek po kliknięciu **Odśwież kanały**. Wyślij np. z węzła MQTT w n8n tekst `BACKUP OK` na `desktoy/desk-XXXX/in/n8n`. Zastąp nazwę urządzenia i wyłącz retain. Nie wysyłaj danych prywatnych. Kanały do integracji opisano niżej. Konfiguracja brokera i wybór źródeł zdarzeń należą do właściciela urządzenia.
+
+![Tarcze i efekty ruchu](docs/studio.png)
+
+*Podgląd z kodu firmware na przykładowych danych.*
+
 ## Czas wyświetlania zegara w wersji 1.1.1
 
 W zakładce **Wygląd** w sekcji **Zegar** wybierz, jak często ma się pojawiać godzina. Suwakiem **Czas wyświetlania zegara** ustaw od 1 do 59 sekund i kliknij **Zapisz**. Domyślna wartość to 5 sekund. Ustawienie dotyczy wszystkich tarcz, również pierwszego pokazu po synchronizacji czasu. W trybach **Nigdy** i **Zawsze** suwak jest ukryty. Ręczny podgląd w zakładce **Tarcze** trwa nadal 7 sekund.
